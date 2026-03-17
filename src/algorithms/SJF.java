@@ -43,7 +43,6 @@ public class SJF {
             }
 
             // Pick the process with the shortest burst time
-            // Tie-break: earlier arrival time
             Process chosen = ready.stream()
                     .min(Comparator.comparingInt((Process p) -> p.burstTime)
                                    .thenComparingInt(p -> p.arrivalTime))
