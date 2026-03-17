@@ -1,51 +1,97 @@
 # CPU Scheduling Simulator
 
-This repository is a project skeleton for an Operating Systems final project. It is intentionally documentation-first and does not contain a working implementation yet.
+A Java console-based application developed for the **Operating Systems course** in **Year 2, Term 2** of the **Bachelor of Telecommunications and Networking (Cybersecurity)**.
 
-The goal is to build a Java console application that simulates common CPU scheduling algorithms and reports execution order, waiting time, turnaround time, and response time.
+This project simulates several common **CPU scheduling algorithms** and reports important scheduling metrics such as **waiting time, turnaround time, response time, completion time**, and **execution order**. It also provides **Gantt chart timeline data** to help visualize CPU execution.
 
-## Project Status
+---
 
-- Source tree prepared
-- Documentation prepared
-- Implementation not started
+## Course Information
 
-## Target Features
+- **Course:** Operating Systems
+- **Program:** Bachelor of Telecommunications and Networking (Cybersecurity)
+- **Academic Level:** Year 2, Term 2
 
-- Read a set of processes from user input
-- Simulate each selected scheduling algorithm
-- Print execution results and Gantt chart data
-- Compute average waiting, turnaround, and response times
+---
 
-## Algorithms To Implement
+## Contributors
 
-- FCFS
-- SJF
-- SRTF
-- Round Robin
-- Priority Non-Preemptive
-- Priority Preemptive
+- **Horn Sovisal**
+- **Kuyseng Marakat**
+- **Kue Chanchessika**
 
-## Suggested Input Per Process
+---
 
-- Process ID
-- Arrival Time
-- Burst Time
-- Priority
+## Project Overview
 
-Round Robin also requires:
+The purpose of this project is to help students understand how different CPU scheduling strategies work in practice by simulating process execution in a modular Java application.
 
-- Time Quantum
+The simulator allows users to:
+
+- Enter a list of processes manually
+- Select a scheduling algorithm
+- Simulate CPU execution
+- Display execution order
+- Generate Gantt chart timeline data
+- Compute scheduling metrics for each process
+- Compute average performance metrics for the selected algorithm
+
+---
+
+## Features
+
+- Java console application
+- Modular implementation for each scheduling algorithm
+- Supports both preemptive and non-preemptive scheduling
+- Simple and predictable user input flow
+- Reusable metric calculation logic
+- Easy-to-test project structure
+
+---
+
+## Scheduling Algorithms Implemented
+
+The simulator is designed to support the following CPU scheduling algorithms:
+
+1. **First Come First Served (FCFS)**
+2. **Shortest Job First (SJF)**
+3. **Shortest Remaining Time First (SRTF)**
+4. **Round Robin (RR)**
+5. **Priority Scheduling – Non-Preemptive**
+6. **Priority Scheduling – Preemptive**
+
+---
+
+## Input Requirements
+
+For each process, the user is expected to provide:
+
+- **Process ID**
+- **Arrival Time**
+- **Burst Time**
+- **Priority**
+
+For **Round Robin**, the user must also provide:
+
+- **Time Quantum**
+
+---
 
 ## Expected Output
 
-- Execution order
+For each simulation, the application should display:
+
+- Execution order of processes
 - Gantt chart timeline
-- Completion time per process
-- Waiting time per process
-- Turnaround time per process
-- Response time per process
-- Average metrics
+- Completion time for each process
+- Waiting time for each process
+- Turnaround time for each process
+- Response time for each process
+- Average waiting time
+- Average turnaround time
+- Average response time
+
+---
 
 ## Repository Structure
 
@@ -69,29 +115,83 @@ cpu-scheduling-simulator/
     utils/
       InputHandler.java
       MetricsCalculator.java
-```
+````
 
-## Recommended Development Plan
+---
 
-1. Implement the model classes.
-2. Implement metric calculations.
-3. Implement one scheduling algorithm at a time.
-4. Build the console input/output flow in `Main.java`.
-5. Test with sample process sets.
+## Development Status
 
-## Build Goal
+### Current Status
 
-The final application should compile with standard Java tools such as:
+* Source tree prepared
+* Documentation prepared
+* Implementation not started
+
+### Recommended Development Plan
+
+1. Implement the model classes
+2. Implement shared metric calculations
+3. Implement one scheduling algorithm at a time
+4. Build the console input/output flow in `Main.java`
+5. Test using sample process sets
+
+---
+
+## Compilation and Execution
+
+Compile the project using standard Java tools:
 
 ```bash
 javac -d bin src/Main.java src/algorithms/*.java src/models/*.java src/utils/*.java
+```
+
+Run the program with:
+
+```bash
 java -cp bin Main
 ```
 
-## Notes For Contributors
+---
 
-- Keep the code modular so each algorithm can be tested separately.
-- Reuse shared metric logic in utility classes.
-- Keep console input validation simple and predictable.
+## Design Notes
 
-See the documentation in `docs/` for implementation details.
+* Keep each scheduling algorithm in a separate class
+* Reuse common metric calculations through utility methods
+* Keep the code modular for easier testing and maintenance
+* Keep input validation simple and consistent
+* Use clear console output formatting for readability
+
+---
+
+## Learning Objectives
+
+This project helps students:
+
+* Understand the behavior of CPU scheduling algorithms
+* Compare algorithm performance using scheduling metrics
+* Practice Java class design and modular programming
+* Apply operating systems concepts in a practical simulation
+
+---
+
+## Future Improvements
+
+Possible future enhancements include:
+
+* Menu-based algorithm selection
+* Automatic test case loading from file
+* Better formatted Gantt chart output
+* Performance comparison between algorithms
+* GUI version of the simulator
+
+---
+
+## Documentation
+
+Additional implementation details, examples, and notes can be placed inside the `docs/` directory.
+
+---
+
+## License
+
+This project is developed for academic purposes as part of an Operating Systems course assignment.
